@@ -1,0 +1,44 @@
+
+---
+- name: Configure Spine Loopbacks
+  hosts: spines
+  gather_facts: false
+
+  tasks:
+    - name: Configure Loopback100
+      arista.eos.eos_config:
+        parents:
+          - interface Loopback100
+        lines:
+          - ip address 10.100.255.99/32
+
+    - name: Configure Loopback101
+      arista.eos.eos_config:
+        parents:
+          - interface Loopback101
+        lines:
+          - ip address 10.101.255.1/32
+
+- name: Configure Leaf1 Loopback100
+  hosts: leaf1
+  gather_facts: false
+
+  tasks:
+    - name: Configure Loopback100
+      arista.eos.eos_config:
+        parents:
+          - interface Loopback100
+        lines:
+          - ip address 10.100.255.2/32
+
+- name: Configure Leaf2 Loopback100
+  hosts: leaf2
+  gather_facts: false
+
+  tasks:
+    - name: Configure Loopback100
+      arista.eos.eos_config:
+        parents:
+          - interface Loopback100
+        lines:
+          - ip address 10.100.255.3/32

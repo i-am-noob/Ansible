@@ -1,0 +1,31 @@
+
+---
+- name: Lab 1.3 - Gather Arista EOS Facts
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Gather EOS facts
+      arista.eos.eos_facts:
+        gather_subset:
+          - all
+
+    - name: Display device hostname
+      ansible.builtin.debug:
+        var: ansible_facts["net_hostname"]
+
+    - name: Display device model
+      ansible.builtin.debug:
+        var: ansible_facts["net_model"]
+
+    - name: Display EOS software version
+      ansible.builtin.debug:
+        var: ansible_facts["net_version"]
+
+    - name: Display serial number
+      ansible.builtin.debug:
+        var: ansible_facts["net_serialnum"]
+
+    - name: Display interface information
+      ansible.builtin.debug:
+        var: ansible_net_interfaces

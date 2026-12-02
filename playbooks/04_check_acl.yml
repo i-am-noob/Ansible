@@ -1,0 +1,43 @@
+---
+- name: "ACL checker Lab"
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: "Task to check if ACL 5 is present"
+      arista.eos.eos_command:
+        commands:
+          - show ip access-lists 5 
+      register: acl_output
+
+    - name: "ACL 5 exists"
+      debug:
+        msg: "ACL 5 exists on {{inventory_hostname}}" 
+      when: " 'IP Access List 5' in acl_output.stdout[0]"
+  
+    - name: "ACL 5 doesnt exist"
+      debug:
+        msg: "ACL 5 absent on {{inventory_hostname}}" 
+      when: " 'IP Access List 5' not in acl_output.stdout[0]"
+
+
+    - name: "Check Firmware Version"
+      arista.eos.eos_facts:
+        gather_subset: 
+          - all
+
+    - name: Get EOS software version
+      ansible.builtin.debug:
+        var: ansible_facts["net_version"]
+    
+    - name: "Version not upto date"
+      debug:
+        msg: "!!!!!!!!!!!! UPGRADE...................Version is not up to date"
+      when: ansible_facts['net_version'] is version('4.38','<')
+
+
+
+
+
+
+

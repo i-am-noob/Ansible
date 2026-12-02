@@ -1,0 +1,22 @@
+---
+- name: "Lab 1.1: Verify Arista EOS Connectivity"
+  hosts: all
+  gather_facts: false
+  
+
+  tasks:
+    - name: Test SSH CLI connection to Arista nodes
+      arista.eos.eos_command:
+        commands:
+          - show ip interface brief
+      register: eos_output
+
+    # - name: Display connection success and model
+    #   ansible.builtin.debug:
+    
+    #     #msg: "{{ eos_output.stdout_lines}}"
+    #     var: eos_output
+
+    - name: Display interfacve summary
+      ansible.builtin.debug:
+        msg: "{{ eos_output.stdout_lines}}"
